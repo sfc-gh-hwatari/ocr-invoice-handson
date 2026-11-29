@@ -1,8 +1,7 @@
 """請求書OCR 確認アプリ（Streamlit in Snowflake）
 左に元の請求書、右に AI_EXTRACT の抽出結果を並べて表示する。
 前提：ノートブックで INVOICE_EXTRACT_RAW / INVOICE_HEADER / INVOICE_LINES を作成済み。"""
-import base64
-
+import pypdfium2 as pdfium
 import streamlit as st
 from snowflake.snowpark.context import get_active_session
 
@@ -50,9 +49,8 @@ with left:
     st.subheader("元の請求書")
     data = load_file(file_name)
     if file_name.lower().endswith(".pdf"):
-        b64 = base64.b64encode(data).decode()
-        st.markdown(f'<iframe src="data:application/pdf;base64,{b64}" width="100%" height="800"></iframe>',
-                    unsafe_allow_html=True)
+        # PDF の埋め込み表示はブロックされるため、1ページ目を画像に変換して表示
+        st.image(pdfium.PdfDocument(data)[0].render(scale=1.5).to_pil(), use_container_width=True)
         st.download_button("PDFをダウンロード", data, file_name=file_name)
     else:
         st.image(data, use_container_width=True)
