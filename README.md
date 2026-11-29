@@ -17,16 +17,13 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 │   ├── invoice_03_hokuto_butsuryu.pdf     北斗物流（CVS早朝便・従量制）
 │   └── invoice_04_sakura_kansen.pdf       さくら幹線輸送（幹線）
 ├── setup/
-│   ├── 00_deploy_from_github.sql # ★これ1本で環境一式を作成（推奨）
-│   ├── 01_setup.sql              # （手動で構築する場合）DB・ステージ等の作成
-│   ├── 02_streamlit_app.sql      # （手動で構築する場合）Streamlit アプリ作成
+│   ├── 00_deploy_from_github.sql # ★これ1本で環境一式を作成
 │   └── 99_cleanup.sql            # 後片付け
 ├── notebooks/
 │   └── invoice_ocr_handson.ipynb # ハンズオン本体（Snowflake Notebook）
-├── streamlit/
-│   └── streamlit_app.py          # 承認アプリ（Streamlit in Snowflake、score / citation を利用）
-└── scripts/
-    └── generate_invoices.py      # サンプル請求書の生成スクリプト（再生成したい場合のみ）
+└── streamlit/                    # 承認アプリ（00 のSQLが自動で作成。score / citation を利用）
+    ├── streamlit_app.py
+    └── environment.yml
 ```
 
 ## 前提条件
