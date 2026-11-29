@@ -20,7 +20,7 @@ USE ROLE ACCOUNTADMIN;
 
 CREATE API INTEGRATION IF NOT EXISTS OCR_HANDSON_GIT_INT
   API_PROVIDER = git_https_api
-  API_ALLOWED_PREFIXES = ('https://github.com/hwatari-snow/')
+  API_ALLOWED_PREFIXES = ('https://github.com/sfc-gh-hwatari/')
   ENABLED = TRUE;
 
 GRANT USAGE ON INTEGRATION OCR_HANDSON_GIT_INT TO ROLE SYSADMIN;
@@ -46,7 +46,7 @@ USE SCHEMA OCR_HANDSON_DB.INVOICE;
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE GIT REPOSITORY HANDSON_REPO
   API_INTEGRATION = OCR_HANDSON_GIT_INT
-  ORIGIN = 'https://github.com/hwatari-snow/ocr-invoice-handson.git';
+  ORIGIN = 'https://github.com/sfc-gh-hwatari/ocr-invoice-handson.git';
 
 ALTER GIT REPOSITORY HANDSON_REPO FETCH;
 
