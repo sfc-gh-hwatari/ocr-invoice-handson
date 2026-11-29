@@ -16,8 +16,8 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 │   ├── invoice_02_aozora_unyu.pdf         青空運輸（軒建）
 │   ├── invoice_03_hokuto_butsuryu.pdf     北斗物流（CVS早朝便・従量制）
 │   └── invoice_04_sakura_kansen.pdf       さくら幹線輸送（幹線）
-├── setup.sql                     # ★これ1本で環境一式を作成
 ├── setup/
+│   ├── setup.sql                 # ★これ1本で環境一式を作成
 │   └── 99_cleanup.sql            # 後片付け
 ├── notebooks/
 │   └── invoice_ocr_handson.ipynb # ハンズオン本体（Snowflake Notebook）
@@ -39,7 +39,7 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 ### 1. デプロイ SQL を実行する（これだけで準備完了）
 
 1. Snowsight の **プロジェクト → ワークスペース** で新しい SQL ファイルを作成
-2. [`setup.sql`](setup.sql) の内容を貼り付けて **すべて実行**
+2. [`setup/setup.sql`](setup/setup.sql) の内容を貼り付けて **すべて実行**
 3. 最後のクエリで請求書ファイルが4件表示されれば完了です
 
 この SQL は GitHub のリポジトリを Snowflake に取り込み、以下を自動で作成します。
