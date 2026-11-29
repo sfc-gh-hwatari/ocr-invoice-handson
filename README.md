@@ -24,7 +24,7 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 ├── notebooks/
 │   └── invoice_ocr_handson.ipynb # ハンズオン本体（Snowflake Notebook）
 ├── streamlit/
-│   └── streamlit_app.py          # 確認画面アプリ（Streamlit in Snowflake）
+│   └── streamlit_app.py          # 承認アプリ（Streamlit in Snowflake、score / citation を利用）
 └── scripts/
     └── generate_invoices.py      # サンプル請求書の生成スクリプト（再生成したい場合のみ）
 ```
@@ -51,7 +51,7 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 |---|---|
 | サンプル請求書 | ステージ `OCR_HANDSON_DB.INVOICE.INVOICE_STAGE` |
 | ハンズオン用ノートブック | 共有ワークスペース `OCR_HANDSON_WS` |
-| 確認用 Streamlit アプリ | `OCR_HANDSON_DB.INVOICE.INVOICE_OCR_VIEWER` |
+| 承認用 Streamlit アプリ | `OCR_HANDSON_DB.INVOICE.INVOICE_OCR_VIEWER` |
 
 ### 2. ノートブックを実行する
 
@@ -60,10 +60,19 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 
 ステップ5では、ドロップダウンで請求書を切り替えて元の請求書と抽出結果を見比べられます。
 
-### 3. （任意）Streamlit アプリで確認する
+### 3. Streamlit 承認アプリで担当者が承認する
 
-Snowsight の **プロジェクト → Streamlit → 請求書OCR 確認画面** から開けます。
-（ノートブックのステップ4まで実行し、抽出結果のテーブルを作成しておく必要があります）
+Snowsight の **プロジェクト → Streamlit → 請求書OCR 承認アプリ** から開きます（ノートブックとは独立して使えます）。
+
+1. サイドバーの **「未抽出の請求書を抽出する」** を押すと、`AI_EXTRACT` を `scores => TRUE, citation => TRUE` 付きで実行します
+2. 請求書を選ぶと、左に元の請求書（抽出元の位置を枠で表示）、右に項目ごとの抽出値とスコアが表示されます
+   - スコアが基準値（サイドバーで変更、初期値 0.90）未満の項目は「🔴 要確認」、請求書上の枠も赤になります
+   - 「位置を表示する項目」で選んだ項目は青い太枠で表示されます
+3. 値が間違っていればその場で修正し、**承認** または **差し戻し** を押します
+4. 結果は `INVOICE_APPROVAL` テーブルに、修正後の値・修正した項目・承認者・日時と一緒に保存されます
+
+> citation（抽出元の位置）はプレビュー機能で、クロスリージョン推論（`CORTEX_ENABLED_CROSS_REGION`）の有効化が必要です。
+> 明細表の score と citation は、行やセルごとではなく表全体に対して 1 つ返されます。
 
 ### コンテンツの更新を取り込む
 

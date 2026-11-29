@@ -7,7 +7,7 @@
 --   ・GitHub リポジトリの取り込み（Git リポジトリクローン）
 --   ・サンプル請求書のステージへのコピー
 --   ・ハンズオン用ノートブック（共有ワークスペース OCR_HANDSON_WS 内）
---   ・Streamlit 確認アプリ
+--   ・Streamlit 承認アプリ
 --
 -- 必要な権限：ACCOUNTADMIN（API 統合の作成に必要）。
 --   ACCOUNTADMIN を使えない場合は、管理者に「① API 統合」だけ先に作成・付与してもらってください。
@@ -25,8 +25,10 @@ CREATE API INTEGRATION IF NOT EXISTS OCR_HANDSON_GIT_INT
 
 GRANT USAGE ON INTEGRATION OCR_HANDSON_GIT_INT TO ROLE SYSADMIN;
 
--- （任意）アカウントのリージョンで AI モデルが未提供の場合はクロスリージョン推論を有効化
--- ALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION';
+-- 承認アプリで使う AI_EXTRACT の citation（抽出元の位置）にはクロスリージョン推論が必要です。
+-- データの処理リージョンに制約がある場合は、この行を外すか、許可するリージョンの値に変えてください
+-- （設定値は https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference を参照）。
+ALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION';
 
 -- ---------------------------------------------------------------------
 -- ② ウェアハウス・データベース・スキーマ
@@ -77,14 +79,14 @@ COPY FILES INTO 'snow://workspace/OCR_HANDSON_DB.INVOICE.OCR_HANDSON_WS/versions
 ALTER WORKSPACE OCR_HANDSON_WS COMMIT;
 
 -- ---------------------------------------------------------------------
--- ⑥ Streamlit 確認アプリ（ノートブックのステップ4を実行後に利用できます）
---    Snowsight の「プロジェクト → Streamlit → 請求書OCR 確認画面」から開けます
+-- ⑥ Streamlit 承認アプリ（AI_EXTRACT の score と citation を使って担当者が承認する）
+--    Snowsight の「プロジェクト → Streamlit → 請求書OCR 承認アプリ」から開けます
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE STREAMLIT INVOICE_OCR_VIEWER
   FROM '@OCR_HANDSON_DB.INVOICE.HANDSON_REPO/branches/main/streamlit/'
   MAIN_FILE = 'streamlit_app.py'
   QUERY_WAREHOUSE = OCR_HANDSON_WH
-  TITLE = '請求書OCR 確認画面';
+  TITLE = '請求書OCR 承認アプリ';
 
 -- ---------------------------------------------------------------------
 -- 確認：4 ファイルが表示されれば準備完了
