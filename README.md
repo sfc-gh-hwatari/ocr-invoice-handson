@@ -1,11 +1,11 @@
 # 請求書OCR ハンズオン（Snowflake Cortex AI）
 
 運送会社・倉庫会社・資材業者・清掃業者などから届く **書式がバラバラな請求書** を、
-Snowflake の AI 関数（`AI_PARSE_DOCUMENT` / `AI_EXTRACT`）で読み取り、テーブルとして活用するハンズオンです。
+Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当に正しく抽出できているかを確認するハンズオンです。
 
 - 取引先名・請求日・金額などのヘッダー項目の抽出
 - 表形式の明細（内容・数量・単位・単価・金額）の抽出
-- 元の請求書と抽出結果の並列表示、金額の整合性チェック
+- 元の請求書と抽出結果を並べて目視確認し、金額の検算で抽出の正しさを確認
 
 ## リポジトリ構成
 
@@ -32,7 +32,7 @@ Snowflake の AI 関数（`AI_PARSE_DOCUMENT` / `AI_EXTRACT`）で読み取り�
 ## 前提条件
 
 - Snowflake アカウントと `ACCOUNTADMIN` ロール（GitHub 連携用の API 統合の作成に必要。以降は `SYSADMIN` で作成）
-- Cortex AI 関数（`AI_PARSE_DOCUMENT`, `AI_EXTRACT`）が利用できること
+- Cortex AI 関数 `AI_EXTRACT` が利用できること
   - アカウントのリージョンで未提供の場合は、管理者が
     `ALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION';` を設定してください
   - トライアルアカウントでは AI 関数が制限されている場合があります
@@ -87,7 +87,6 @@ AI 関数は処理したページ数・トークン数に応じて AI クレジ�
 ## 参考
 
 - [AI_EXTRACT](https://docs.snowflake.com/en/sql-reference/functions/ai_extract)
-- [AI_PARSE_DOCUMENT](https://docs.snowflake.com/en/sql-reference/functions/ai_parse_document)
 
 ## 注意事項
 
