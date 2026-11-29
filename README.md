@@ -1,6 +1,6 @@
 # 請求書OCR ハンズオン（Snowflake Cortex AI）
 
-運送会社・倉庫会社・資材業者・清掃業者などから届く **書式がバラバラな請求書** を、
+運送会社から株式会社トーハンに届く **運送料の請求書**（4社分・架空）を題材に、
 Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当に正しく抽出できているかを確認するハンズオンです。
 
 - 取引先名・請求日・金額などのヘッダー項目の抽出
@@ -12,10 +12,10 @@ Snowflake の `AI_EXTRACT` 関数で必要な情報だけを抽出し、本当�
 ```
 .
 ├── data/                         # サンプル請求書（すべて架空）
-│   ├── invoice_01_minato_kyuso.pdf        運送会社（標準的な表、燃料サーチャージあり）
-│   ├── invoice_02_kanto_logipark.pdf      倉庫会社（英日混在の書式）
-│   ├── invoice_03_hokko_package.pdf       梱包資材業者（和暦、罫線なし）
-│   └── invoice_04_sakura_bisou_scan.png   清掃業者（傾いたスキャン画像、請求書番号なし）
+│   ├── invoice_01_minato_kyuso.pdf        みなと急送（従量制・中継料）
+│   ├── invoice_02_aozora_unyu.pdf         青空運輸（軒建）
+│   ├── invoice_03_hokuto_butsuryu.pdf     北斗物流（CVS早朝便・従量制）
+│   └── invoice_04_sakura_kansen.pdf       さくら幹線輸送（幹線）
 ├── setup/
 │   ├── 00_deploy_from_github.sql # ★これ1本で環境一式を作成（推奨）
 │   ├── 01_setup.sql              # （手動で構築する場合）DB・ステージ等の作成
