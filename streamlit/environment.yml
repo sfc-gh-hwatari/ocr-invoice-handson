@@ -2,6 +2,7 @@ name: app_environment
 channels:
   - snowflake
 dependencies:
+  - streamlit=1.52.2
   - pypdfium2
   - pillow
   - pandas
