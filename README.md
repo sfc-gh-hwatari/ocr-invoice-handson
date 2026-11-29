@@ -69,6 +69,8 @@ Snowsight の **プロジェクト → Streamlit → 請求書OCR 確認画面**
 
 リポジトリが更新された場合は、`ALTER GIT REPOSITORY OCR_HANDSON_DB.INVOICE.HANDSON_REPO FETCH;` を実行してから
 デプロイ SQL を再実行してください。
+`There is already a live version` と表示された場合は、ワークスペースに未公開の変更があります。
+`ALTER WORKSPACE OCR_HANDSON_DB.INVOICE.OCR_HANDSON_WS ABORT;` で破棄してから再実行してください。
 
 ### 4. 後片付け
 
